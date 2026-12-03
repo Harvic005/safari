@@ -58,6 +58,24 @@
             display: block;
         }
 
+        .image-placeholder {
+            display: grid;
+            place-items: center;
+            background: #e6e8e2;
+            border: 1px dashed rgba(37, 50, 45, 0.25);
+            color: #64716a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .image-placeholder::after {
+            content: attr(data-placeholder);
+            padding: 12px;
+        }
+
         a {
             color: inherit;
             text-decoration: none;
@@ -507,10 +525,11 @@
             background: #ddd;
         }
 
-        .media-frame img {
+        .media-frame .image-placeholder {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
         }
 
         .badge-float {
@@ -622,17 +641,14 @@
             background: #000;
         }
 
-        .experience img {
+        .experience .image-placeholder {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             position: absolute;
             inset: 0;
-            transition: transform 0.55s ease;
-        }
-
-        .experience:hover img {
-            transform: scale(1.06);
+            background: #53665b;
+            border: 0;
+            color: #f0f3ef;
         }
 
         .experience::after {
@@ -720,19 +736,18 @@
             gap: 14px;
         }
 
-        .gallery-large img,
-        .gallery-small img {
+        .gallery-large .image-placeholder,
+        .gallery-small .image-placeholder {
             width: 100%;
-            object-fit: cover;
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow);
         }
 
-        .gallery-large img {
+        .gallery-large .image-placeholder {
             height: 520px;
         }
 
-        .gallery-small img {
+        .gallery-small .image-placeholder {
             height: 253px;
         }
 
@@ -908,14 +923,21 @@
             position: relative;
             overflow: hidden;
             border-radius: calc(var(--radius-xl) + 4px);
-            background:
-                linear-gradient(90deg, rgba(15,29,23,0.96), rgba(15,29,23,0.72)),
-                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+            background: #26382f;
             color: #fff;
             box-shadow: var(--shadow-2);
         }
 
+        .cta-image-placeholder {
+            position: absolute;
+            inset: 0;
+            background: #30453b;
+            border: 0;
+        }
+
         .cta-inner {
+            position: relative;
+            z-index: 1;
             padding: 54px;
             display: grid;
             grid-template-columns: 1fr auto;
@@ -1093,8 +1115,8 @@
                 grid-template-columns: 1fr;
             }
 
-            .gallery-large img,
-            .gallery-small img {
+            .gallery-large .image-placeholder,
+            .gallery-small .image-placeholder {
                 height: 320px;
             }
 
@@ -1364,8 +1386,8 @@
 
         .media-frame,
         .experience,
-        .gallery-large img,
-        .gallery-small img,
+        .gallery-large .image-placeholder,
+        .gallery-small .image-placeholder,
         .panel,
         .stat,
         .info-card,
@@ -1525,9 +1547,7 @@
         }
 
         .cta-box {
-            background:
-                linear-gradient(90deg, rgba(23,37,31,0.94), rgba(23,37,31,0.70)),
-                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+            background: #26382f;
             box-shadow: none;
         }
 
@@ -1721,7 +1741,7 @@
 
                 <div class="about-grid">
                     <div class="media-frame reveal">
-                        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=85" alt="Safari landscape">
+                        <div class="image-placeholder" data-placeholder="Safari landscape" role="img" aria-label="Safari landscape image placeholder"></div>
                         <div class="badge-float">
                             <strong>Coastal wilderness</strong>
                             <span>Where the bush and beach meet in one destination.</span>
@@ -1798,7 +1818,7 @@
 
                 <div class="experience-grid">
                     <article class="experience reveal">
-                        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1400&q=85" alt="Game drive">
+                        <div class="image-placeholder" data-placeholder="Game drive" role="img" aria-label="Game drive image placeholder"></div>
                         <div class="experience-content">
                             <div class="experience-icon">01</div>
                             <h3>Game Drive</h3>
@@ -1810,7 +1830,7 @@
                     </article>
 
                     <article class="experience reveal">
-                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85" alt="Boat safari">
+                        <div class="image-placeholder" data-placeholder="Boat safari" role="img" aria-label="Boat safari image placeholder"></div>
                         <div class="experience-content">
                             <div class="experience-icon">02</div>
                             <h3>Boat Safari</h3>
@@ -1847,11 +1867,11 @@
 
                     <div class="gallery-grid reveal">
                         <div class="gallery-large">
-                            <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=85" alt="Elephant">
+                            <div class="image-placeholder" data-placeholder="Elephant" role="img" aria-label="Elephant image placeholder"></div>
                         </div>
                         <div class="gallery-small">
-                            <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85" alt="Wildlife scene">
-                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" alt="Beach coast">
+                            <div class="image-placeholder" data-placeholder="Wildlife scene" role="img" aria-label="Wildlife scene image placeholder"></div>
+                            <div class="image-placeholder" data-placeholder="Beach coast" role="img" aria-label="Beach coast image placeholder"></div>
                         </div>
                     </div>
                 </div>
@@ -1984,7 +2004,7 @@
                     </div>
 
                     <div class="media-frame reveal">
-                        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=85" alt="Safari accommodation">
+                        <div class="image-placeholder" data-placeholder="Safari accommodation" role="img" aria-label="Safari accommodation image placeholder"></div>
                         <div class="badge-float">
                             <strong>2 nights B&amp;B</strong>
                             <span>Comfortable, simple, and built for safari travelers.</span>
@@ -1997,6 +2017,7 @@
         <section class="cta">
             <div class="container">
                 <div class="cta-box reveal">
+                    <div class="image-placeholder cta-image-placeholder" role="img" aria-label="Coastal call-to-action image placeholder"></div>
                     <div class="cta-inner">
                         <div>
                             <div class="eyebrow" style="background: rgba(255,255,255,0.08); color: #f2d4ab; border-color: rgba(255,255,255,0.10);">
