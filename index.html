@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Saadani National Park safari website — Tanzania's coastal wilderness where wildlife meets the Indian Ocean.">
+    <meta name="theme-color" content="#0f1d17">
+    <title>Saadani Safari | Wildlife Meets the Ocean</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root{
+            --bg: #f7f3ea;
+            --surface: #ffffff;
+            --surface-2: #f2ede4;
+            --dark: #0f1d17;
+            --dark-2: #14251e;
+            --text: #203028;
+            --muted: #68746c;
+            --accent: #b27a3a;
+            --accent-2: #e0ad6c;
+            --line: rgba(32, 48, 40, 0.10);
+            --shadow: 0 20px 60px rgba(15, 29, 23, 0.12);
+            --shadow-2: 0 30px 80px rgba(15, 29, 23, 0.22);
+            --radius-xl: 30px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --container: min(1180px, calc(100% - 40px));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(176, 122, 58, 0.08), transparent 26%),
+                radial-gradient(circle at top right, rgba(48, 93, 72, 0.08), transparent 24%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        ::selection {
+            background: rgba(178, 122, 58, 0.2);
+        }
+
+        .container {
+            width: var(--container);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 110px 0;
+            position: relative;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 14px;
+            border: 1px solid rgba(178, 122, 58, 0.18);
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            color: var(--accent);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 6px rgba(178, 122, 58, 0.12);
+        }
+
+        .title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.3rem, 5vw, 4.4rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--dark);
+        }
+
+        .subtitle {
+            margin-top: 16px;
+            max-width: 720px;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 24px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: 0.28s ease;
+            cursor: pointer;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            user-select: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #8e5f2e);
+            color: #fff;
+            box-shadow: 0 14px 34px rgba(178, 122, 58, 0.26);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px rgba(178, 122, 58, 0.32);
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.10);
+            color: #fff;
+            border-color: rgba(255,255,255,0.24);
+            backdrop-filter: blur(12px);
+        }
+
+        .btn-ghost:hover {
+            background: #fff;
+            color: var(--dark);
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .btn-dark:hover {
+            background: #09120e;
+            transform: translateY(-2px);
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: 0.25s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(15, 29, 23, 0.92);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 36px rgba(0,0,0,0.14);
+            padding: 12px 0;
+        }
+
+        .nav-inner {
+            width: var(--container);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent), #8e5f2e);
+            box-shadow: 0 10px 24px rgba(178, 122, 58, 0.32);
+            font-size: 1.2rem;
+        }
+
+        .brand strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .brand span {
+            display: block;
+            color: rgba(255,255,255,0.68);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            color: rgba(255,255,255,0.84);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            transition: 0.22s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            display: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            align-items: center;
+            padding: 120px 0 70px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(9, 17, 13, 0.94) 0%, rgba(9, 17, 13, 0.72) 45%, rgba(9, 17, 13, 0.36) 100%),
+                url("https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -10% -110px -10%;
+            height: 220px;
+            background: linear-gradient(180deg, rgba(247,243,234,0), var(--bg));
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            width: var(--container);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.14);
+            backdrop-filter: blur(12px);
+            color: #f2d4ab;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.76rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .hero-kicker::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f2d4ab;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3.4rem, 8vw, 7.2rem);
+            line-height: 0.97;
+            letter-spacing: -0.05em;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-2);
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 1.08rem;
+            color: rgba(255,255,255,0.84);
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .hero-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            color: rgba(255,255,255,0.90);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .hero-panel {
+            display: grid;
+            gap: 18px;
+        }
+
+        .glass-card {
+            padding: 22px;
+            border-radius: var(--radius-xl);
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow-2);
+        }
+
+        .hero-card-main {
+            padding: 28px;
+        }
+
+        .hero-card-main h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.8rem;
+            line-height: 1.08;
+            margin-bottom: 12px;
+        }
+
+        .hero-card-main p {
+            color: rgba(255,255,255,0.78);
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .mini {
+            padding: 14px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .mini strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .mini span {
+            color: rgba(255,255,255,0.74);
+            font-size: 0.86rem;
+        }
+
+        .hero-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .hero-price .amount {
+            font-family: "Playfair Display", serif;
+            font-size: 2.3rem;
+            color: #fff;
+        }
+
+        .hero-price small {
+            color: rgba(255,255,255,0.70);
+            font-weight: 600;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.70);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .hero-scroll::after {
+            content: "";
+            width: 1px;
+            height: 42px;
+            background: rgba(255,255,255,0.45);
+        }
+
+        /* SECTION HEADERS */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            align-items: end;
+            margin-bottom: 42px;
+        }
+
+        .section-head .subtitle {
+            max-width: 560px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.66));
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .media-frame {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-height: 580px;
+            background: #ddd;
+        }
+
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-float {
+            position: absolute;
+            left: 22px;
+            bottom: 22px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(15, 29, 23, 0.78);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #fff;
+            backdrop-filter: blur(14px);
+            max-width: 240px;
+        }
+
+        .badge-float strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .badge-float span {
+            color: rgba(255,255,255,0.76);
+            font-size: 0.92rem;
+        }
+
+        .info-stack {
+            display: grid;
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .info-card {
+            padding: 18px 18px 18px 20px;
+            border-radius: var(--radius-lg);
+            background: rgba(255,255,255,0.78);
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 30px rgba(15,29,23,0.05);
+        }
+
+        .info-card strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1.02rem;
+        }
+
+        .info-card p {
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .quote {
+            margin-top: 24px;
+            padding: 24px 24px 24px 22px;
+            border-left: 4px solid var(--accent);
+            background: linear-gradient(135deg, rgba(178,122,58,0.08), rgba(255,255,255,0.72));
+            border-radius: 0 20px 20px 0;
+            font-family: "Playfair Display", serif;
+            font-size: 1.2rem;
+            color: #324036;
+        }
+
+        /* STATS */
+        .stats {
+            padding-top: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat {
+            padding: 24px 22px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #fff, #f9f6ef);
+            border: 1px solid rgba(32,48,40,0.08);
+            box-shadow: 0 16px 30px rgba(15,29,23,0.05);
+        }
+
+        .stat strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 2.3rem;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* EXPERIENCES */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .experience {
+            position: relative;
+            min-height: 460px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            isolation: isolate;
+            background: #000;
+        }
+
+        .experience img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            transition: transform 0.55s ease;
+        }
+
+        .experience:hover img {
+            transform: scale(1.06);
+        }
+
+        .experience::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8,15,11,0.08), rgba(8,15,11,0.88));
+            z-index: 1;
+        }
+
+        .experience-content {
+            position: absolute;
+            inset: auto 0 0 0;
+            z-index: 2;
+            padding: 28px;
+            color: #fff;
+        }
+
+        .experience-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.16);
+            backdrop-filter: blur(12px);
+            margin-bottom: 16px;
+            font-size: 1.35rem;
+        }
+
+        .experience-content h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .experience-content p {
+            color: rgba(255,255,255,0.80);
+            max-width: 520px;
+        }
+
+        /* WILDLIFE */
+        .wildlife-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .chip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 16px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.86);
+            border: 1px solid rgba(32,48,40,0.08);
+            box-shadow: 0 14px 30px rgba(15,29,23,0.05);
+            font-weight: 700;
+        }
+
+        .chip em {
+            font-style: normal;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 14px;
+        }
+
+        .gallery-large,
+        .gallery-small {
+            display: grid;
+            gap: 14px;
+        }
+
+        .gallery-large img,
+        .gallery-small img {
+            width: 100%;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-large img {
+            height: 520px;
+        }
+
+        .gallery-small img {
+            height: 253px;
+        }
+
+        /* PACKAGE */
+        .package {
+            background: linear-gradient(180deg, #122219, #0f1d17);
+            color: #fff;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .package .title,
+        .package .subtitle {
+            color: #fff;
+        }
+
+        .package-layout {
+            display: grid;
+            grid-template-columns: 1fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.09);
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-2);
+        }
+
+        .panel-body {
+            padding: 28px;
+        }
+
+        .price-panel {
+            background:
+                radial-gradient(circle at top right, rgba(224,173,108,0.16), transparent 32%),
+                rgba(255,255,255,0.06);
+        }
+
+        .price-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .price-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #f2d4ab;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .price-tag::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f2d4ab;
+        }
+
+        .price {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3rem, 6vw, 4.6rem);
+            line-height: 1;
+            color: #fff;
+        }
+
+        .price small {
+            display: block;
+            font-family: "DM Sans", sans-serif;
+            color: rgba(255,255,255,0.68);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .cost-list {
+            list-style: none;
+            margin-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.09);
+        }
+
+        .cost-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+            color: rgba(255,255,255,0.90);
+        }
+
+        .cost-list strong {
+            color: #fff;
+        }
+
+        .cost-list span:last-child {
+            color: #f2d4ab;
+            font-weight: 800;
+        }
+
+        .note {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.78);
+            font-size: 0.95rem;
+        }
+
+        .check-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .check-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: rgba(255,255,255,0.88);
+        }
+
+        .check-list li::before {
+            content: "✓";
+            flex: 0 0 auto;
+            color: #f2d4ab;
+            font-weight: 900;
+        }
+
+        .mini-panels {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .mini-panel {
+            padding: 20px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.09);
+        }
+
+        .mini-panel h4 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .mini-panel p {
+            color: rgba(255,255,255,0.76);
+            font-size: 0.96rem;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 0 0 110px;
+        }
+
+        .cta-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: calc(var(--radius-xl) + 4px);
+            background:
+                linear-gradient(90deg, rgba(15,29,23,0.96), rgba(15,29,23,0.72)),
+                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+            color: #fff;
+            box-shadow: var(--shadow-2);
+        }
+
+        .cta-inner {
+            padding: 54px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            line-height: 1.03;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.80);
+            max-width: 700px;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: end;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(32,48,40,0.09);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-card .panel-body {
+            padding: 30px;
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid rgba(32,48,40,0.08);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: rgba(178,122,58,0.10);
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .contact-item small {
+            display: block;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.72rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .booking-card {
+            background: linear-gradient(180deg, #122219, #0f1d17);
+            color: #fff;
+        }
+
+        .booking-card p {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .booking-meta {
+            margin: 20px 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .booking-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.88);
+        }
+
+        .booking-row span:last-child {
+            color: #f2d4ab;
+            font-weight: 800;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 28px 0 40px;
+            color: var(--muted);
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center;
+            border-top: 1px solid rgba(32,48,40,0.09);
+            padding-top: 22px;
+            font-size: 0.92rem;
+        }
+
+        .footer strong {
+            color: var(--dark);
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 980px) {
+            .hero-grid,
+            .about-grid,
+            .wildlife-grid,
+            .package-layout,
+            .contact-grid,
+            .cta-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-large img,
+            .gallery-small img {
+                height: 320px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 12px);
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: start;
+                gap: 18px;
+                padding: 20px;
+                background: rgba(15, 29, 23, 0.96);
+                border: 1px solid rgba(255,255,255,0.08);
+                border-radius: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: inline-grid;
+                place-items: center;
+            }
+
+            .nav-inner {
+                position: relative;
+            }
+
+            .cta-inner {
+                padding: 34px 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --container: min(1180px, calc(100% - 28px));
+            }
+
+            .section {
+                padding: 84px 0;
+            }
+
+            .hero {
+                min-height: 100svh;
+                padding-top: 110px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.8rem, 14vw, 4.3rem);
+            }
+
+            .hero-actions,
+            .cta-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn,
+            .cta-actions .btn {
+                width: 100%;
+            }
+
+            .hero-points,
+            .mini-grid,
+            .chip-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .media-frame {
+                min-height: 420px;
+            }
+
+            .experience {
+                min-height: 400px;
+            }
+
+            .panel-body {
+                padding: 22px;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .brand span {
+                display: none;
+            }
+        }
+
+        /* Minimal, modular refinement */
+        :root {
+            --bg: #f5f4ef;
+            --surface: #ffffff;
+            --surface-2: #ecece5;
+            --dark: #17251f;
+            --dark-2: #26352f;
+            --text: #25322d;
+            --muted: #69736e;
+            --accent: #637b6b;
+            --accent-2: #a8b5a9;
+            --line: rgba(37, 50, 45, 0.12);
+            --shadow: 0 12px 30px rgba(23, 37, 31, 0.07);
+            --shadow-2: 0 18px 40px rgba(23, 37, 31, 0.10);
+            --radius-xl: 16px;
+            --radius-lg: 12px;
+            --radius-md: 8px;
+        }
+
+        body {
+            background: var(--bg);
+        }
+
+        .section {
+            padding: 88px 0;
+        }
+
+        .title {
+            font-family: "DM Sans", sans-serif;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+        }
+
+        .subtitle {
+            line-height: 1.65;
+        }
+
+        .eyebrow {
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            backdrop-filter: none;
+            color: var(--accent);
+            letter-spacing: 0.14em;
+        }
+
+        .eyebrow::before {
+            width: 18px;
+            height: 1px;
+            border-radius: 0;
+            background: var(--accent);
+            box-shadow: none;
+        }
+
+        .btn {
+            border-radius: 7px;
+            padding: 13px 19px;
+        }
+
+        .btn-primary {
+            background: var(--dark);
+            box-shadow: none;
+        }
+
+        .btn-primary:hover {
+            background: #2a3b34;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: rgba(255,255,255,0.28);
+        }
+
+        .nav {
+            padding: 14px 0;
+        }
+
+        .nav.scrolled {
+            background: rgba(23, 37, 31, 0.96);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--accent);
+            box-shadow: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+        }
+
+        .hero {
+            min-height: 720px;
+            background:
+                linear-gradient(90deg, rgba(15, 27, 21, 0.94) 0%, rgba(15, 27, 21, 0.78) 48%, rgba(15, 27, 21, 0.32) 100%),
+                url("https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+        }
+
+        .hero::after {
+            display: none;
+        }
+
+        .hero h1 {
+            max-width: 760px;
+            font-family: "DM Sans", sans-serif;
+            font-size: clamp(3.2rem, 6vw, 5.8rem);
+            font-weight: 700;
+            letter-spacing: -0.055em;
+        }
+
+        .hero h1 span {
+            color: #dfe6df;
+        }
+
+        .hero-kicker {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            padding: 0 0 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.28);
+            color: #e6ece7;
+        }
+
+        .hero-kicker::before {
+            background: #b9c6bc;
+        }
+
+        .hero p {
+            max-width: 620px;
+        }
+
+        .pill {
+            border-radius: 6px;
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .glass-card {
+            border-radius: var(--radius-lg);
+            background: rgba(23, 37, 31, 0.78);
+            border-color: rgba(255,255,255,0.14);
+            box-shadow: none;
+        }
+
+        .hero-card-main h3 {
+            font-family: "DM Sans", sans-serif;
+            font-size: 1.35rem;
+        }
+
+        .mini {
+            border-radius: 8px;
+        }
+
+        .hero-scroll {
+            display: none;
+        }
+
+        .section-head {
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .about {
+            background: transparent;
+        }
+
+        .media-frame,
+        .experience,
+        .gallery-large img,
+        .gallery-small img,
+        .panel,
+        .stat,
+        .info-card,
+        .chip,
+        .contact-card,
+        .cta-box {
+            border-radius: var(--radius-lg);
+        }
+
+        .media-frame {
+            min-height: 520px;
+            box-shadow: none;
+        }
+
+        .badge-float {
+            border-radius: 8px;
+            background: rgba(23,37,31,0.88);
+            box-shadow: none;
+        }
+
+        .info-card,
+        .stat,
+        .chip {
+            box-shadow: none;
+        }
+
+        .quote {
+            border-left-width: 2px;
+            border-radius: 0;
+            background: transparent;
+            font-family: "DM Sans", sans-serif;
+            font-size: 1.05rem;
+        }
+
+        .stat strong {
+            font-family: "DM Sans", sans-serif;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .experience {
+            min-height: 420px;
+            box-shadow: none;
+        }
+
+        .experience::after {
+            background: linear-gradient(180deg, transparent 35%, rgba(15,27,21,0.82));
+        }
+
+        .experience-icon {
+            border-radius: 8px;
+            width: 46px;
+            height: 46px;
+        }
+
+        .experience-content h3 {
+            font-family: "DM Sans", sans-serif;
+            font-size: 1.55rem;
+        }
+
+        .chip em {
+            color: var(--accent);
+        }
+
+        .package {
+            background: #e7e9e2;
+            color: var(--text);
+            border: 0;
+        }
+
+        .package .title,
+        .package .subtitle {
+            color: var(--text);
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: none;
+        }
+
+        .price-panel {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .price,
+        .price-tag,
+        .cost-list strong,
+        .cost-list li,
+        .cost-list span:last-child {
+            color: #fff;
+        }
+
+        .price {
+            font-family: "DM Sans", sans-serif;
+            font-size: clamp(3rem, 5vw, 4.2rem);
+            font-weight: 700;
+        }
+
+        .price small {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .cost-list,
+        .cost-list li,
+        .note {
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .cost-list span:last-child,
+        .cost-list li,
+        .note {
+            color: rgba(255,255,255,0.82);
+        }
+
+        .note {
+            background: rgba(255,255,255,0.06);
+        }
+
+        .package .panel:last-child .eyebrow {
+            background: transparent;
+            border: 0;
+            color: var(--accent);
+        }
+
+        .check-list li {
+            color: var(--text);
+        }
+
+        .check-list li::before {
+            color: var(--accent);
+        }
+
+        .mini-panels {
+            gap: 12px;
+        }
+
+        .mini-panel {
+            border-radius: 8px;
+            background: #f4f4ef;
+            border: 1px solid var(--line);
+        }
+
+        .mini-panel h4 {
+            font-family: "DM Sans", sans-serif;
+            color: var(--text);
+            font-size: 1.05rem;
+        }
+
+        .mini-panel p {
+            color: var(--muted);
+        }
+
+        .cta {
+            padding: 0 0 88px;
+        }
+
+        .cta-box {
+            background:
+                linear-gradient(90deg, rgba(23,37,31,0.94), rgba(23,37,31,0.70)),
+                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+            box-shadow: none;
+        }
+
+        .cta h2 {
+            font-family: "DM Sans", sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.6rem);
+            letter-spacing: -0.04em;
+        }
+
+        .contact-card,
+        .booking-card {
+            box-shadow: none;
+        }
+
+        .contact-item {
+            border-radius: 8px;
+        }
+
+        .contact-icon {
+            border-radius: 8px;
+            background: #edf0ea;
+        }
+
+        .booking-card {
+            background: var(--dark);
+        }
+
+        .booking-card .title {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .booking-card .eyebrow {
+            color: #c2d0c4;
+        }
+
+        .booking-card .eyebrow::before {
+            background: #c2d0c4;
+        }
+
+        .footer {
+            border-top-color: var(--line);
+        }
+
+        .reveal {
+            transform: translateY(12px);
+            transition-duration: 0.45s;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                min-height: 680px;
+            }
+
+            .section-head {
+                align-items: start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .section,
+            .cta {
+                padding: 64px 0;
+            }
+
+            .hero {
+                min-height: 680px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-panel {
+                display: none;
+            }
+
+            .media-frame {
+                min-height: 380px;
+            }
+
+            .experience {
+                min-height: 360px;
+            }
+
+            .mini-panels {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a class="brand" href="#home">
+                <div class="brand-mark">SS</div>
+                <div>
+                    <strong>Saadani Safari</strong>
+                    <span>Wild Coast Tanzania</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#wildlife">Wildlife</a></li>
+                <li><a href="#package">Package</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a class="btn btn-ghost" href="#contact">Book Now</a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <div class="hero-copy reveal">
+                    <div class="hero-kicker">Tanzania’s only coastal safari</div>
+                    <h1>Where <span>Wildlife</span> Meets the Ocean.</h1>
+                    <p>
+                        Saadani National Park brings savannah, mangroves, palm-lined beaches and
+                        the Indian Ocean together in one coastal safari destination.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#package">Explore Package</a>
+                        <a class="btn btn-ghost" href="#experience">See Experiences</a>
+                    </div>
+
+                    <div class="hero-points">
+                        <div class="pill">Game drives</div>
+                        <div class="pill">Boat safari</div>
+                        <div class="pill">Oceanfront wilderness</div>
+                    </div>
+                </div>
+
+                <aside class="hero-panel reveal">
+                    <div class="glass-card hero-card-main">
+                        <h3>Safari with a coastal twist.</h3>
+                        <p>
+                            Watch wildlife near the coast, explore river channels by boat and spend
+                            two nights in a varied coastal landscape.
+                        </p>
+
+                        <div class="mini-grid">
+                            <div class="mini">
+                                <strong>1,000+ km²</strong>
+                                <span>Protected wilderness</span>
+                            </div>
+                            <div class="mini">
+                                <strong>2 nights</strong>
+                                <span>Bed & Breakfast</span>
+                            </div>
+                            <div class="mini">
+                                <strong>USD 1,070</strong>
+                                <span>Total package</span>
+                            </div>
+                            <div class="mini">
+                                <strong>+255 653 513 433</strong>
+                                <span>Booking contact</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="hero-scroll">Scroll</div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">About Saadani</div>
+                        <h2 class="title">A safari destination that breaks the script.</h2>
+                    </div>
+                    <p class="subtitle">
+                        Saadani National Park is East Africa’s only wildlife sanctuary with an Indian Ocean
+                        beachfront. Its mix of savannah, mangrove, river and coastal habitats creates a
+                        safari experience that feels distinct and unhurried.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="media-frame reveal">
+                        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=85" alt="Safari landscape">
+                        <div class="badge-float">
+                            <strong>Coastal wilderness</strong>
+                            <span>Where the bush and beach meet in one destination.</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <div class="eyebrow">Why it stands out</div>
+                        <h2 class="title">Wildlife, river and ocean in one destination.</h2>
+                        <p class="subtitle">
+                            The park covers over 1,000 square kilometers and protects savannah plains,
+                            mangrove forests and palm-lined beaches. The setting brings several environments
+                            into a single two-night safari.
+                        </p>
+
+                        <div class="info-stack">
+                            <div class="info-card">
+                                <strong>Unique location</strong>
+                                <p>One of the only places in the region where you can do a safari right by the beach.</p>
+                            </div>
+                            <div class="info-card">
+                                <strong>Diverse ecosystems</strong>
+                                <p>Open plains, river channels, mangroves and the coast form distinct habitats.</p>
+                            </div>
+                            <div class="info-card">
+                                <strong>Two ways to explore</strong>
+                                <p>Game drives and boat safaris provide complementary views of the park.</p>
+                            </div>
+                        </div>
+
+                        <div class="quote">
+                            Wildlife in the morning. The Indian Ocean in the afternoon.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section stats">
+            <div class="container">
+                <div class="stats-grid reveal">
+                    <div class="stat">
+                        <strong>1,000+</strong>
+                        <span>Square kilometers of protected habitat</span>
+                    </div>
+                    <div class="stat">
+                        <strong>2</strong>
+                        <span>Nights of accommodation</span>
+                    </div>
+                    <div class="stat">
+                        <strong>2</strong>
+                        <span>Main safari experiences</span>
+                    </div>
+                    <div class="stat">
+                        <strong>1</strong>
+                        <span>Rare coastal safari destination</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">Experience</div>
+                        <h2 class="title">Game drives and boat safaris.</h2>
+                    </div>
+                    <p class="subtitle">
+                        Explore Saadani by road and water, with guided activities designed around the
+                        park’s wildlife and varied terrain.
+                    </p>
+                </div>
+
+                <div class="experience-grid">
+                    <article class="experience reveal">
+                        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1400&q=85" alt="Game drive">
+                        <div class="experience-content">
+                            <div class="experience-icon">01</div>
+                            <h3>Game Drive</h3>
+                            <p>
+                                Track wildlife across open terrain and soak in the classic safari feeling
+                                with expert guided land exploration.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="experience reveal">
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85" alt="Boat safari">
+                        <div class="experience-content">
+                            <div class="experience-icon">02</div>
+                            <h3>Boat Safari</h3>
+                            <p>
+                                Swap the road for the water and see Saadani from a different angle —
+                                calm, cinematic, and memorable.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section wildlife" id="wildlife">
+            <div class="container">
+                <div class="wildlife-grid">
+                    <div class="reveal">
+                        <div class="eyebrow">Wildlife & Habitat</div>
+                        <h2 class="title">A varied coastal landscape.</h2>
+                        <p class="subtitle">
+                            Savannah plains, mangrove forests and palm-lined beaches support a range of
+                            wildlife and habitats across Saadani National Park.
+                        </p>
+
+                        <div class="chip-grid">
+                            <div class="chip"><em>01</em> Elephants</div>
+                            <div class="chip"><em>02</em> Lions</div>
+                            <div class="chip"><em>03</em> Savannah plains</div>
+                            <div class="chip"><em>04</em> Palm beaches</div>
+                            <div class="chip"><em>05</em> Mangroves</div>
+                            <div class="chip"><em>06</em> Indian Ocean</div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-grid reveal">
+                        <div class="gallery-large">
+                            <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=85" alt="Elephant">
+                        </div>
+                        <div class="gallery-small">
+                            <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85" alt="Wildlife scene">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" alt="Beach coast">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section package" id="package">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">Package & Pricing</div>
+                        <h2 class="title">Two nights, clearly priced.</h2>
+                    </div>
+                    <p class="subtitle">
+                        The total package is USD 1,070. This includes USD 950 for transportation,
+                        the boat safari and game drive, plus USD 120 for two nights of Bed & Breakfast
+                        accommodation. Park entry is approximately USD 100 and is separate.
+                    </p>
+                </div>
+
+                <div class="package-layout">
+                    <div class="panel price-panel reveal">
+                        <div class="panel-body">
+                            <div class="price-head">
+                                <div>
+                                    <div class="price-tag">Total Package</div>
+                                    <div class="price">$1,070</div>
+                                </div>
+                                <div class="pill">Two-night package</div>
+                            </div>
+
+                            <ul class="cost-list">
+                                <li>
+                                    <span><strong>Transportation, Boat Safari & Game Drive</strong></span>
+                                    <span>$950</span>
+                                </li>
+                                <li>
+                                    <span><strong>Accommodation — Bed & Breakfast (2 Nights)</strong></span>
+                                    <span>$120</span>
+                                </li>
+                                <li>
+                                    <span><strong>Park Entry Fee</strong></span>
+                                    <span>~$100</span>
+                                </li>
+                            </ul>
+
+                            <div class="note">
+                                Park entry is shown as an approximate additional cost. Lunch and dinner are not
+                                included in the package total.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel reveal">
+                        <div class="panel-body">
+                            <div class="eyebrow" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); color: #f2d4ab;">
+                                What’s included
+                            </div>
+
+                            <ul class="check-list">
+                                <li>Transportation for the safari experience</li>
+                                <li>Boating safari and game drive</li>
+                                <li>Two nights of comfortable accommodation</li>
+                                <li>Daily Bed & Breakfast</li>
+                            </ul>
+
+                            <div class="mini-panels">
+                                <div class="mini-panel">
+                                    <h4>Accommodation</h4>
+                                    <p>Two nights of accommodation keep the itinerary straightforward.</p>
+                                </div>
+                                <div class="mini-panel">
+                                    <h4>Culinary flexibility</h4>
+                                    <p>Lunch and dinner are excluded, allowing the guest to choose where to dine.</p>
+                                </div>
+                            </div>
+
+                            <div class="mini-panels">
+                                <div class="mini-panel">
+                                    <h4>Booking ready</h4>
+                                    <p>The main trip components are listed clearly for advance planning.</p>
+                                </div>
+                                <div class="mini-panel">
+                                    <h4>Destination edge</h4>
+                                    <p>The coastal setting adds wildlife and ocean scenery to the safari.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">Accommodation</div>
+                        <h2 class="title">A comfortable place to stay.</h2>
+                    </div>
+                    <p class="subtitle">
+                        The package includes a two-night stay with daily Bed & Breakfast. Lunch and
+                        dinner are not included, allowing guests to choose where and how they dine.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="reveal">
+                        <div class="eyebrow">Two-night stay</div>
+                        <h2 class="title">Comfort after the day’s activities.</h2>
+                        <p class="subtitle">
+                            Accommodation is simple and comfortable, with breakfast included each morning
+                            and lunch or dinner arranged separately.
+                        </p>
+
+                        <div class="info-stack">
+                            <div class="info-card">
+                                <strong>2-night stay included</strong>
+                                <p>The stay provides a base for the safari activities.</p>
+                            </div>
+                            <div class="info-card">
+                                <strong>Daily breakfast</strong>
+                                <p>Breakfast is included throughout the two-night stay.</p>
+                            </div>
+                            <div class="info-card">
+                                <strong>Dining freedom</strong>
+                                <p>Lunch and dinner can be arranged separately.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="media-frame reveal">
+                        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=85" alt="Safari accommodation">
+                        <div class="badge-float">
+                            <strong>2 nights B&amp;B</strong>
+                            <span>Comfortable, simple, and built for safari travelers.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <div class="cta-inner">
+                        <div>
+                            <div class="eyebrow" style="background: rgba(255,255,255,0.08); color: #f2d4ab; border-color: rgba(255,255,255,0.10);">
+                                Ready to book?
+                            </div>
+                            <h2>Plan a coastal safari.</h2>
+                            <p>
+                                Combine wildlife viewing, river and boat excursions, accommodation and time
+                                on the coast with one clearly priced package.
+                            </p>
+                        </div>
+
+                        <div class="cta-actions">
+                            <a class="btn btn-primary" href="tel:+255653513433">Call Now</a>
+                            <a class="btn btn-ghost" href="#contact">Contact Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="eyebrow">Contact</div>
+                        <h2 class="title">Book your Saadani safari.</h2>
+                    </div>
+                    <p class="subtitle">
+                        Contact the booking team for availability, travel details and current park fees.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card reveal">
+                        <div class="panel-body">
+                            <div class="eyebrow">Trip details</div>
+                            <h2 class="title" style="font-size: clamp(2rem, 4vw, 3.2rem);">Trip information.</h2>
+
+                            <div class="contact-list">
+                                <div class="contact-item">
+                                    <div class="contact-icon">☎</div>
+                                    <div>
+                                        <small>Phone</small>
+                                        <strong>+255 653 513 433</strong>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon" aria-hidden="true">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <small>Destination</small>
+                                        <strong>Saadani National Park, Tanzania</strong>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon" aria-hidden="true">
+                                        <i class="fa-solid fa-water"></i>
+                                    </div>
+                                    <div>
+                                        <small>Experience</small>
+                                        <strong>Coastal safari with wildlife and ocean views</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card booking-card reveal">
+                        <div class="panel-body">
+                            <div class="eyebrow">
+                                Booking CTA
+                            </div>
+                            <h2 class="title" style="font-size: clamp(2rem, 4vw, 3.2rem); color: #fff;">Reserve the safari.</h2>
+                            <p>
+                                Contact the booking team to confirm dates, accommodation and transport.
+                            </p>
+
+                            <div class="booking-meta">
+                                <div class="booking-row"><span>Total package</span><span>$1,070</span></div>
+                                <div class="booking-row"><span>Transport + safari</span><span>$950</span></div>
+                                <div class="booking-row"><span>Accommodation</span><span>$120</span></div>
+                                <div class="booking-row"><span>Park entry</span><span>~$100</span></div>
+                            </div>
+
+                            <a class="btn btn-primary" href="tel:+255653513433">Call +255 653 513 433</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer">
+                <div><strong>Saadani Safari</strong> — Tanzania’s wild coast.</div>
+                <div>© 2026</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav');
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 30);
+        });
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealEls.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
